@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif-editorial: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Allura", "Alex Brush", cursive;
+  --color-crimson: #d91e24;
+  --color-crimson-bright: #e6242a;
+  --color-crimson-dark: #5e0b0e;
+  --color-surface: #090909;
+  --color-surface-elevated: #111111;
+  --color-border-subtle: #222222;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090909;
+    color: #f2f2f2;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: #090909;
+    overflow-x: hidden;
+  }
+}
+
+/* Giant PORTFOLIO gradient lettering matching the editorial poster */
+.portfolio-wordmark {
+  background: linear-gradient(
+    180deg,
+    #eb1e24 0%,
+    #c6151c 38%,
+    #63080c 72%,
+    #140304 98%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle crimson atmospheric texture for hero & quote card */
+.crimson-noir-glow {
+  background:
+    radial-gradient(ellipse 65% 55% at 52% 28%, rgba(168, 16, 22, 0.28) 0%, rgba(74, 6, 10, 0.14) 45%, transparent 75%),
+    #090909;
+}
+
+.quote-card-surface {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(175, 22, 28, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 18% 85%, rgba(145, 16, 20, 0.35) 0%, transparent 60%),
+    linear-gradient(155deg, #2d0608 0%, #1a0406 48%, #3c080b 100%);
+}
+
+/* Subtle film grain overlay for dark editorial warmth */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d91e24;
+}
+
+/* Clean print formatting when printing Resume Modal */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-resume {
+    position: static !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
